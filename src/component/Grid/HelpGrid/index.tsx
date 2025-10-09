@@ -77,8 +77,8 @@ class HelpGrid extends Component<HelpGridProps, HelpGridState> {
           rowData={rowData}
           columnDefs={columnDefs}
           pagination={true}
-          paginationPageSize={5}
-          paginationPageSizeSelector={[5, 10]}
+          paginationPageSize={10}
+          paginationPageSizeSelector={[10, 15]}
           rowSelection={rowSelection}
         />
       </div>
