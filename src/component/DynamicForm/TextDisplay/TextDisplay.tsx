@@ -11,11 +11,7 @@ class TextDisplay extends Component<ITranslationProps> {
   render() {
     const { text, fieldControl } = this.props;
     const translation = fieldControl.find((val) => val.controlkey === text);
-    return (
-      <div>
-        <h1>{translation ? translation.translation : text}</h1>
-      </div>
-    );
+    return <h2 className="text-lg font-bold mb-4">{translation ? translation.translation : text}</h2>;
   }
 }
 const mapStateToProps = (state: any) => ({
