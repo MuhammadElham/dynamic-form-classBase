@@ -111315,7 +111315,7 @@ interface WebConfigState {
   gridConfig: IGridConfig;
   gridHeaders: IGridHeader[];
   fieldConfig: IInputConfig[];
-  fieldControl: IInputControl[]
+  fieldControl: IInputControl[];
 }
 
 const initialState: WebConfigState = {
@@ -111331,12 +111331,15 @@ const webConfigSlice = createSlice({
   name: "webConfig",
   initialState,
   reducers: {
-    setConfig: (state, action: PayloadAction<{ 
-      inputConfig: IInputConfig[];
-      inputControl: IInputControl[];
-      config: IGridConfig;
-      headers: IGridHeader[]
-    }>) => {
+    setConfig: (
+      state,
+      action: PayloadAction<{
+        inputConfig: IInputConfig[];
+        inputControl: IInputControl[];
+        config: IGridConfig;
+        headers: IGridHeader[];
+      }>
+    ) => {
       state.fieldConfig = action.payload.inputConfig;
       state.fieldControl = action.payload.inputControl;
       state.gridConfig = action.payload.config;

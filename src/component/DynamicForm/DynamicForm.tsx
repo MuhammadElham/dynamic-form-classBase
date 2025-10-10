@@ -7,7 +7,7 @@ class DynamicForm extends Component {
     return (
       <div>
         <Input fieldid="purchaseorderno" />
-        <TextDisplay/>
+        <TextDisplay text="GRBPSPOGRB09"/>
       </div>
     );
   }
