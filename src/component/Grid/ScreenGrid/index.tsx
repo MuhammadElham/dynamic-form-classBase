@@ -23,17 +23,15 @@ class ScreenGrid extends Component<ScreenGridProps, ScreenGridState> {
   constructor(props: ScreenGridProps) {
     super(props);
 
-    // ✅ FIX #1: rowData ko 30 empty objects se initialize karo
     this.state = {
-      rowData: Array.from({ length: 30 }, () => ({})), // Pehle [] tha
+      rowData: Array.from({ length: 30 }, () => ({})),
       columnDefs: [],
       selectedRowIndex: null,
-      allColumnsEditable: false, // Typo fix: allColumnEditable -> allColumnsEditable
+      allColumnsEditable: false,
     };
   }
 
   componentDidMount(): void {
-    console.log("Generated Grid Data");
     this.generateGridData();
   }
 
@@ -107,7 +105,10 @@ class ScreenGrid extends Component<ScreenGridProps, ScreenGridState> {
     }
 
     // Step 4: Generate new LineID
+    console.log("rowData = " , rowData);
     const existingIds = rowData.map((row) => parseInt(row.lineid)).filter((id) => !isNaN(id));
+    console.log("existingIds = " , existingIds);
+    
     const maxId = existingIds.length > 0 ? Math.max(...existingIds) : 0;
     const lineId = (maxId + 1).toString().padStart(3, "0");
 
@@ -118,14 +119,14 @@ class ScreenGrid extends Component<ScreenGridProps, ScreenGridState> {
       lineid: lineId,
     };
 
-    // ✅ FIX #4: setState add kiya (pehle missing tha!)
+    // FIX #4: setState add 
     this.setState({
       rowData: newRowData,
       selectedRowIndex: params.rowIndex,
     });
   };
 
-  // ✅ FIX #5: handleCellValueChanged ko ALAG method banaya (pehle handleCellClick ke andar tha)
+  // FIX #5: handleCellValueChanged 
   handleCellValueChanged = (params: any): void => {
     const { rowData } = this.state;
     const { gridHeaderRedux } = this.props;

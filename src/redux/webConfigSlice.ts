@@ -1,5 +1,7 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
-import type {IGridConfig,IGridHeader} from "@/component/Grid/IGrid"
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { IGridConfig, IGridHeader } from "@/component/Grid/IGrid";
+import type { IInputConfig } from "@/component/DynamicForm/types/Iconfig";
+import type { IInputControl } from "@/component/DynamicForm/types/Icontroltranslation";
 
 const config = {
   Fields: {
@@ -111309,26 +111311,39 @@ const config = {
   ModelJson: null,
 };
 
-interface WebConfigState  {
-    gridConfig: IGridConfig;
-    gridHeaders: IGridHeader[];
+interface WebConfigState {
+  gridConfig: IGridConfig;
+  gridHeaders: IGridHeader[];
+  fieldConfig: IInputConfig[];
+  fieldControl: IInputControl[]
 }
 
 const initialState: WebConfigState = {
+  // Input
+  fieldConfig: config.Fields.Config,
+  fieldControl: config.Fields.ControlTranslations,
+  // Grid
   gridConfig: config.Grids[4]?.Config?.[0],
   gridHeaders: config.Grids[4]?.Headers,
-}
+};
 
 const webConfigSlice = createSlice({
-    name:"webConfig",
-    initialState,
-    reducers:{
-        setConfig:(state,action: PayloadAction <{config:IGridConfig;headers:IGridHeader[]}>)=>{
-            state.gridConfig = action.payload.config;
+  name: "webConfig",
+  initialState,
+  reducers: {
+    setConfig: (state, action: PayloadAction<{ 
+      inputConfig: IInputConfig[];
+      inputControl: IInputControl[];
+      config: IGridConfig;
+      headers: IGridHeader[]
+    }>) => {
+      state.fieldConfig = action.payload.inputConfig;
+      state.fieldControl = action.payload.inputControl;
+      state.gridConfig = action.payload.config;
       state.gridHeaders = action.payload.headers;
-        }
-    }
-})
+    },
+  },
+});
 
-export const {setConfig} = webConfigSlice.actions;
-export default webConfigSlice.reducer
+export const { setConfig } = webConfigSlice.actions;
+export default webConfigSlice.reducer;
